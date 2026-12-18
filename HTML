@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портфоліо — Буяненко Володимир</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #111827;
+      --accent-hover: #374151;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      letter-spacing: 0.04em;
+    }
+
+    .motto {
+      margin: 0 0 28px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 24px 0;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.05);
+    }
+
+    .card img {
+      display: block;
+      max-width: 340px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 18px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .info {
+      text-align: left;
+      display: inline-block;
+    }
+
+    .info p {
+      margin: 6px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 12px 0;
+      padding: 12px 24px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Сторінка 1: гриб і текст -->
+    <section id="page-1" class="page active">
+      <h1>ПОРТФОЛІО</h1>
+      <p class="motto">МОЄ ЖИТТЄВЕ КРЕДО — ЗАВЖДИ ВПЕРЕД</p>
+
+      <div class="card">
+        <img src="image_4c6e7d.jpg" alt="Мухомор" />
+        <div class="info">
+          <p><strong>Ім'я та прізвище:</strong> Буяненко Володимир</p>
+          <p><strong>Дата народження:</strong> 26.08.2010</p>
+          <p><strong>Місце навчання:</strong> Ніжинський ліцей</p>
+          <p><strong>Сфери інтересів:</strong> спати</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn" onclick="showPage(2)">Перейти на 2 сторінку →</button>
+    </section>
+
+    <!-- Сторінка 2: лев, папуга та футер -->
+    <section id="page-2" class="page">
+      <button type="button" class="btn" onclick="showPage(1)">← Назад на 1 сторінку</button>
+
+      <div class="card">
+        <img src="image_4c6e7a.png" alt="Білий лев" />
+        <div class="info">
+          <p><strong>Улюблена справа:</strong> спати</p>
+          <p><strong>Чому:</strong> відпочинок і відновлення сил</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="image_4c6e61.png" alt="Веселий папуга" />
+        <div class="info">
+          <p><strong>Хобі:</strong> грати в комп'ютер</p>
+          <p><strong>Що роблю:</strong> проходжу ігри та відпочиваю онлайн</p>
+        </div>
+      </div>
+
+      <footer>2026 © Buyanenkovolodymyrrrr</footer>
+    </section>
+  </main>
+
+  <script>
+    function showPage(pageNumber) {
+      document.getElementById("page-1").classList.toggle("active", pageNumber === 1);
+      document.getElementById("page-2").classList.toggle("active", pageNumber === 2);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
